@@ -52,7 +52,7 @@ export const CHAPTERS: Chapter[] = [
   chapter("astrobiology", { focus: [0.36, 0.545, -0.03], size: 0.13, azimuth: -67, elevation: 12 }, SHOWCASE),
   chapter("power", { focus: [0, 0.34, 0], size: 0.72, azimuth: -76, elevation: 48 }, SHOWCASE),
   chapter("embedded-hardware", { focus: [0.02, 0.68, 0], size: 0.115, azimuth: -92, elevation: 46 }, SHOWCASE),
-  chapter("communications", { focus: [-0.9, 1.15, 0.5], size: 1.65, azimuth: -54, elevation: 5 }, SHOWCASE, LOOKOUT),
+  chapter("communications", { focus: [-0.9, 1.15, 0.5], size: 1.65, azimuth: -56, elevation: 5 }, SHOWCASE, LOOKOUT),
   chapter("localization", { focus: [0.35, 0.42, 0], size: 1.25, azimuth: -34, elevation: 30 }, LOOKOUT),
   chapter(
     "perception",
@@ -85,11 +85,54 @@ export interface Timeline {
   position: number;
 }
 
-export function positionAt(middle: number, centers: number[]): number {
-  const next = centers.findIndex((center) => center > middle);
-  if (next === 0) return 0;
-  if (next < 0) return centers.length - 1;
-  return next - 1 + (middle - centers[next - 1]) / (centers[next] - centers[next - 1]);
+// Where the middle of the screen is when a title lands, and when it lets go again.
+export interface Stop {
+  from: number;
+  to: number;
+}
+
+// How far the scene and the camera still move while a title is held.
+const HOLD_DRIFT = 0.03;
+const HOLD_TURN = 4;
+
+interface Knot {
+  at: number;
+  position: number;
+  turn: number;
+}
+
+export function scrollKnots(stops: Stop[]): Knot[] {
+  return stops.flatMap(({ from, to }, index): Knot[] => {
+    if (to <= from) return [{ at: from, position: index, turn: 0 }];
+    // Turns towards the next shot, so the camera never doubles back when the title lets go.
+    const next = CHAPTERS[Math.min(index + 1, CHAPTERS.length - 1)].shot.azimuth;
+    const turn = HOLD_TURN * (next < CHAPTERS[index].shot.azimuth ? -1 : 1);
+    return [
+      { at: from, position: index, turn: -turn },
+      { at: to, position: index + HOLD_DRIFT, turn },
+    ];
+  });
+}
+
+export function readKnots(middle: number, knots: Knot[]): Omit<Knot, "at"> {
+  const next = knots.findIndex(({ at }) => at > middle);
+  if (next === 0) return knots[0];
+  if (next < 0) return knots[knots.length - 1];
+  const [a, b, c, d] = around(knots, next - 1);
+  const span = c.at - b.at;
+  const t = (middle - b.at) / span;
+  const read = (value: (knot: Knot) => number): number => {
+    const slope = (from: Knot, to: Knot): number =>
+      to.at > from.at ? (value(to) - value(from)) / (to.at - from.at) : 0;
+    return hermite(
+      value(b),
+      value(c),
+      gentler(slope(a, b), slope(b, c)) * span,
+      gentler(slope(b, c), slope(c, d)) * span,
+      t,
+    );
+  };
+  return { position: read(({ position }) => position), turn: read(({ turn }) => turn) };
 }
 
 // In chapters. The scene runs ahead of the text so each animation finishes as its title is centered.
@@ -125,16 +168,18 @@ export function progressOf(timeline: Timeline, id: ChapterId): number {
   return THREE.MathUtils.clamp((offsetOf(timeline, id) - PLAY_FROM) / (LEAD - PLAY_FROM), 0, 1);
 }
 
-// Monotone cubic through b and c at t. It never overshoots a shot.
-function glide(a: number, b: number, c: number, d: number, t: number): number {
-  const tangent = (before: number, after: number): number =>
-    before * after <= 0 ? 0 : (2 * before * after) / (before + after);
-  const start = tangent(b - a, c - b);
-  const end = tangent(c - b, d - c);
+// Harmonic mean of two slopes, or 0 where the direction changes. Curves built with it never overshoot.
+const gentler = (before: number, after: number): number =>
+  before * after <= 0 ? 0 : (2 * before * after) / (before + after);
+
+function hermite(from: number, to: number, start: number, end: number, t: number): number {
   const t2 = t * t;
   const t3 = t2 * t;
-  return (2 * t3 - 3 * t2 + 1) * b + (t3 - 2 * t2 + t) * start + (3 * t2 - 2 * t3) * c + (t3 - t2) * end;
+  return (2 * t3 - 3 * t2 + 1) * from + (t3 - 2 * t2 + t) * start + (3 * t2 - 2 * t3) * to + (t3 - t2) * end;
 }
+
+const glide = (a: number, b: number, c: number, d: number, t: number): number =>
+  hermite(b, c, gentler(b - a, c - b), gentler(c - b, d - c), t);
 
 function catmullRom(t: number, [a, b, c, d]: number[]): number {
   const start = (c - a) / 2;

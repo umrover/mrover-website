@@ -29,17 +29,16 @@ Editors with Prettier format-on-save pick up the same rules from `.prettierrc` a
 
 ## What to Edit
 
-| Change                  | File                               | Guide                                                |
-| ----------------------- | ---------------------------------- | ---------------------------------------------------- |
-| Subteams (About page)   | `src/data/subteams.ts`             | [docs/subteams.md](docs/subteams.md)                 |
-| Sponsors                | `src/data/sponsors.json`           | [docs/sponsors.md](docs/sponsors.md)                 |
-| Donors                  | `src/data/donors.json`             | [docs/content.md](docs/content.md)                   |
-| Rovers                  | `src/data/roverInfo.json`          | [docs/content.md](docs/content.md)                   |
-| Executive Board         | `src/pages/contact.astro`          | [docs/content.md](docs/content.md)                   |
-| Pages and Navigation    | `src/pages/*.astro`                | [docs/content.md](docs/content.md)                   |
-| 3D models and effects   | `models/`, `src/components/scene/` | [docs/3d-models.md](docs/3d-models.md)               |
-| Images                  | `public/images/`                   | [docs/content.md](docs/content.md)                   |
-| Custom domain and HTTPS | DNS records, SSL certs             | [docs/github-pages-dns.md](docs/github-pages-dns.md) |
+| Change                | File                               | Guide                                  |
+| --------------------- | ---------------------------------- | -------------------------------------- |
+| Subteams (About page) | `src/data/subteams.ts`             | [docs/subteams.md](docs/subteams.md)   |
+| Sponsors              | `src/data/sponsors.json`           | [docs/sponsors.md](docs/sponsors.md)   |
+| Donors                | `src/data/donors.json`             | [docs/content.md](docs/content.md)     |
+| Rovers                | `src/data/roverInfo.json`          | [docs/content.md](docs/content.md)     |
+| Executive Board       | `src/pages/contact.astro`          | [docs/content.md](docs/content.md)     |
+| Pages and Navigation  | `src/pages/*.astro`                | [docs/content.md](docs/content.md)     |
+| 3D models and effects | `models/`, `src/components/scene/` | [docs/3d-models.md](docs/3d-models.md) |
+| Images                | `public/images/`                   | [docs/content.md](docs/content.md)     |
 
 ## Project Structure
 

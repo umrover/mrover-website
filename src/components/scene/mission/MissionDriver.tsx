@@ -12,11 +12,13 @@ import {
   deliver,
   distanceOf,
   frameTimeline,
-  positionAt,
+  readKnots,
   sceneTimeline,
+  scrollKnots,
   shotDistance,
   type Chapter,
   type Region,
+  type Stop,
 } from "./shots";
 
 const MAX_STEP = 1 / 20;
@@ -24,9 +26,9 @@ const SLOW_FRAME = 1 / 45;
 const TEXT_IN = [-0.3, -0.08];
 const TEXT_OUT = [0.1, 0.27];
 // Gone before it scrolls up over the base station screen.
-const TEXT_OUT_UNDER_PANEL = [0.02, 0.1];
+const TEXT_OUT_UNDER_PANEL = [0.03, 0.1];
 const LOCK_IN = [-0.17, -0.04];
-const LOCK_OUT = [0.06, 0.16];
+const LOCK_OUT = [0.05, 0.16];
 const HEADER = 72;
 const COPY_MARGIN = 64;
 
@@ -42,7 +44,7 @@ interface DriverProps {
 }
 
 interface ChapterElement {
-  center: number;
+  stop: Stop;
   copyHeight: number;
   copy: HTMLElement | null;
 }
@@ -53,7 +55,10 @@ function measureChapters(): ChapterElement[] {
     if (!element) throw new Error(`about.astro has no section for the ${id} chapter`);
     const { top, height } = element.getBoundingClientRect();
     const copy = element.querySelector<HTMLElement>("[data-copy]");
-    return { center: top + window.scrollY + height / 2, copy, copyHeight: copy?.offsetHeight ?? 0 };
+    const pin = element.querySelector<HTMLElement>(".chapter-pin");
+    const held = pin ? height - pin.offsetHeight - 2 * parseFloat(getComputedStyle(element).paddingTop) : 0;
+    const middle = top + window.scrollY + height / 2;
+    return { stop: { from: middle - held / 2, to: middle + held / 2 }, copy, copyHeight: copy?.offsetHeight ?? 0 };
   });
 }
 
@@ -76,12 +81,14 @@ function restingRegion(panel: HTMLElement, stage: HTMLElement, stageWidth: numbe
 export function MissionDriver({ stage, panel, gui, shade, corners, focus, onChapter, onSlow }: DriverProps) {
   const mission = useMission();
   const chapters = useRef<ChapterElement[]>([]);
+  const knots = useRef<ReturnType<typeof scrollKnots>>([]);
   const pointer = useRef({ x: 0, y: 0 });
   const eased = useRef({ x: 0, y: 0, scroll: -1, speed: 0, frame: 1 / 60, delivered: 0 });
 
   useEffect(() => {
     const measure = (): void => {
       chapters.current = measureChapters();
+      knots.current = scrollKnots(chapters.current.map(({ stop }) => stop));
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -111,8 +118,7 @@ export function MissionDriver({ stage, panel, gui, shade, corners, focus, onChap
 
     const jumped = state.scroll < 0 || Math.abs(window.scrollY - state.scroll) > size.height * 2;
     state.scroll = jumped ? window.scrollY : THREE.MathUtils.damp(state.scroll, window.scrollY, 14, delta);
-    const centers = chapters.current.map(({ center }) => center);
-    const position = positionAt(state.scroll + size.height / 2, centers);
+    const { position, turn } = readKnots(state.scroll + size.height / 2, knots.current);
     const timeline = sceneTimeline(position);
     mission.timeline = timeline;
     onChapter(Math.round(position));
@@ -174,7 +180,7 @@ export function MissionDriver({ stage, panel, gui, shade, corners, focus, onChap
     );
     state.x = THREE.MathUtils.damp(state.x, pointer.current.x, 2.5, delta);
     state.y = THREE.MathUtils.damp(state.y, pointer.current.y, 2.5, delta);
-    const azimuth = framing.azimuth - state.x * 0.12;
+    const azimuth = framing.azimuth + THREE.MathUtils.degToRad(turn) - state.x * 0.12;
     const elevation = framing.elevation + state.y * 0.08;
     const range = shotDistance(framing, size.width / size.height);
     focus.copy(framing.focus);
