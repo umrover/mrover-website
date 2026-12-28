@@ -1,33 +1,32 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { StarsBackground } from "@/components/StarsBackground";
+
+const formUrl =
+  "https://docs.google.com/forms/d/e/1FAIpQLSfTpxsSMmQ5SJaKjlgyIoc5O3y1w2kRuC-SgKzs87jGVIcBLw/viewform?usp=header";
 ---
 
-<BaseLayout title="Join - University of Michigan Mars Rover Team" description="Join the Michigan Mars Rover Team. Open to all University of Michigan students regardless of major or experience level.">
-  <StarsBackground client:only="react" />
-
-  <main id="main-content">
-  <section class="py-16 md:py-20 relative z-10">
-    <div class="max-w-4xl mx-auto px-6 text-center">
-      <h1 class="text-3xl md:text-4xl font-bold text-mrover-accent mb-6">Interested in MRover?</h1>
-
-      <p class="text-white/80 leading-relaxed mb-8 max-w-2xl mx-auto">
-        Even if you don't want to make a commitment quite yet, please fill out the following form or send us an email
-        indicating your interest at <a href="mailto:rover@umich.edu" class="text-mrover-accent hover:text-mrover-accent/80 font-semibold"
-          >rover@umich.edu</a
-        >. We would love to arrange a time to show you around. Note: you must be signed into your umich email to fill out the form.
+<BaseLayout
+  title="Join - University of Michigan Mars Rover Team"
+  description="Join the Michigan Mars Rover Team. Open to all University of Michigan students regardless of major or experience level."
+  image="https://mrover.org/images/festifall2022.webp"
+>
+  <main
+    id="main-content"
+    class="shell grid gap-12 pt-32 pb-24 md:pt-44 md:pb-36 lg:grid-cols-[1fr_minmax(0,42rem)] lg:gap-20"
+  >
+    <div class="lg:sticky lg:top-32 lg:self-start">
+      <h1 class="title-page">Join the team</h1>
+      <p class="lede mt-6 max-w-lg">
+        Fill out the form or email <a href="mailto:rover@umich.edu" class="link">rover@umich.edu</a> and we can show you around.
       </p>
-
-      <div class="mt-12">
-        <iframe
-          src="https://docs.google.com/forms/d/e/1FAIpQLSfTpxsSMmQ5SJaKjlgyIoc5O3y1w2kRuC-SgKzs87jGVIcBLw/viewform?usp=header"
-          class="w-full max-w-3xl h-[800px] mx-auto border border-michigan-blue rounded-lg shadow-lg bg-white"
-          title="Join MRover Form"
-        >
-          Loading...
-        </iframe>
-      </div>
     </div>
-  </section>
+
+    <div>
+      <p class="mb-5">
+        Sign in to your umich account to see the form.{" "}
+        <a href={formUrl} target="_blank" rel="noopener noreferrer" class="link">Open it in a new tab</a>
+      </p>
+      <iframe src={formUrl} class="h-200 w-full bg-white" title="Join MRover form"></iframe>
+    </div>
   </main>
 </BaseLayout>

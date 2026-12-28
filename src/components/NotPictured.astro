@@ -1,0 +1,24 @@
+---
+import { BRANCHES } from "@/data/subteams";
+
+// These teams have no part of the rover to label in the exploded view.
+const CODE_ONLY = new Set(["navigation", "teleoperation", "embedded-software"]);
+const codeSubteams = BRANCHES.flatMap(({ accent, subteams }) =>
+  subteams.filter(({ id }) => CODE_ONLY.has(id)).map(({ id, name }) => ({ id, name, accent })),
+);
+---
+
+<div class="flex flex-col items-start gap-x-5 gap-y-2 [@media(height<44rem)]:flex-row [@media(height<44rem)]:flex-wrap">
+  <p>Subteams not pictured:</p>
+  <ul class="contents">
+    {
+      codeSubteams.map(({ id, name, accent }) => (
+        <li>
+          <a href={`#${id}`} class="link" style={`text-decoration-color: ${accent}`}>
+            {name}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>

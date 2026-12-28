@@ -14,46 +14,60 @@ const executives = [
 ];
 ---
 
-<BaseLayout title="Contact - University of Michigan Mars Rover Team" description="Contact the Michigan Mars Rover Team. Find our executive board, email, and location at Wilson Student Team Project Center." image="https://mrover.org/images/festifall2022.webp">
-  <main id="main-content" class="relative min-h-screen flex items-center justify-center">
-    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('/images/festifall2022.webp');"></div>
-    <div class="absolute inset-0 bg-linear-to-b from-black/70 to-[#0a0808]/95"></div>
+<BaseLayout
+  title="Contact - University of Michigan Mars Rover Team"
+  description="Contact the Michigan Mars Rover Team. Find our executive board, email, and location at Wilson Student Team Project Center."
+  image="https://mrover.org/images/festifall2022.webp"
+>
+  <main id="main-content">
+    <section class="relative flex min-h-[85svh] items-end overflow-hidden">
+      <img
+        src="/images/festifall2022.webp"
+        alt="Students talking to MRover members beside a rover at Festifall"
+        width="1920"
+        height="1440"
+        fetchpriority="high"
+        class="absolute inset-0 h-full w-full object-cover"
+      />
+      <div class="contact-shade absolute inset-0"></div>
+      <div class="shell relative pt-32 pb-12 md:pb-20">
+        <h1 class="title-page">Contact us</h1>
+        <a href="mailto:rover@umich.edu" class="link mt-8 inline-block text-xl md:text-2xl">rover@umich.edu</a>
+        <address class="lede mt-8 text-bone not-italic">
+          Wilson Student Team Project Center<br />
+          2603 Draper, Ann Arbor, MI 48109-2101
+        </address>
+      </div>
+    </section>
 
-    <div class="relative z-10 w-full max-w-[1000px] mx-auto px-8 py-24">
-      <section class="text-center mb-20">
-        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold uppercase text-white mb-6" style="text-shadow: 0 0 40px rgba(255, 140, 0, 0.3);">
-          Contact Us
-        </h1>
-        <a href="mailto:rover@umich.edu" class="inline-block text-xl md:text-2xl font-semibold text-mrover-accent mb-8 hover:opacity-80 transition-opacity">
-          rover@umich.edu
-        </a>
-        <div class="text-white/70 leading-relaxed">
-          <p>University of Michigan</p>
-          <p>Wilson Student Team Project Center</p>
-          <p>2603 Draper, Ann Arbor, MI 48109-2101</p>
-        </div>
-      </section>
-
-      <section class="text-center">
-        <h2 class="text-2xl md:text-3xl font-bold uppercase text-white mb-10 tracking-wide">
-            Leadership
-        </h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {executives.map((exec) => (
-            <div class="bg-white/3 border border-white/10 rounded-lg p-6 flex flex-col gap-2 transition-all hover:border-mrover-accent/40 hover:bg-mrover-accent/5 hover:-translate-y-0.5">
-              <span class="text-xs font-semibold uppercase tracking-wider text-mrover-accent">
-                {exec.title}
-              </span>
-              <span class="text-lg font-medium text-white">
-                {exec.name}
-              </span>
-              <a href={`mailto:${exec.email}`} class="text-sm text-white/50 hover:text-mrover-accent transition-colors">
-                {exec.email}
-              </a>
-            </div>
-          ))}
-        </div>
-      </section>
-    </div>
+    <section class="border-t border-seam bg-raised py-20 md:py-28">
+      <div class="shell">
+        <h2 class="title-section">Leadership</h2>
+        <ul class="mt-10 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
+          {
+            executives.map((executive) => (
+              <li class="border-t border-seam py-6">
+                <p>{executive.title}</p>
+                <p class="mt-1 text-xl font-semibold text-bone">{executive.name}</p>
+                <a
+                  href={`mailto:${executive.email}`}
+                  class="mt-2 inline-block transition-colors duration-200 hover:text-accent"
+                >
+                  {executive.email}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
   </main>
 </BaseLayout>
+
+<style>
+  .contact-shade {
+    background:
+      linear-gradient(rgb(13 10 9 / 0.75), transparent 9rem),
+      linear-gradient(to top, rgb(13 10 9 / 0.92), rgb(13 10 9 / 0.65) 50%, transparent 85%);
+  }
+</style>

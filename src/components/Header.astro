@@ -1,111 +1,113 @@
 ---
-interface Page {
+interface NavPage {
   url: string;
   title: string;
-  weight: number;
-  hideInHeader?: boolean;
 }
 
-const navPages: Page[] = [
-  { url: "/about", title: "About", weight: 1, hideInHeader: false },
-  { url: "/rovers", title: "Rovers", weight: 2, hideInHeader: false },
-  { url: "/sponsor", title: "Sponsor", weight: 3, hideInHeader: false },
-  { url: "/join", title: "Join", weight: 4, hideInHeader: false },
-  { url: "/contact", title: "Contact", weight: 5, hideInHeader: false },
+const pages: NavPage[] = [
+  { url: "/about", title: "About" },
+  { url: "/rovers", title: "Rovers" },
+  { url: "/sponsor", title: "Sponsor" },
+  { url: "/join", title: "Join" },
+  { url: "/contact", title: "Contact" },
 ];
 
-const visiblePages = navPages.filter((page) => !page.hideInHeader).sort((a, b) => a.weight - b.weight);
-const currentPath = Astro.url.pathname.replace(/\/$/, '');
+const currentPath = Astro.url.pathname.replace(/\/$/, "");
 ---
 
-<header class="sticky top-0 z-50 bg-black border-b border-mrover-accent shadow-lg shadow-mrover-accent/30">
-  <div class="max-w-content mx-auto px-6 lg:px-8">
-    <div class="flex items-center justify-between h-16">
-      <a href="/" class="flex items-center">
-        <img src="/logos/logo_light_trimmed.svg" alt="MRover Logo" class="h-8 md:h-10" width="195" height="40" fetchpriority="high" />
-      </a>
+<header
+  id="site-header"
+  class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-colors duration-300 data-scrolled:border-seam data-scrolled:bg-ground/95"
+>
+  <div class="shell flex h-16 items-center justify-between">
+    <a href="/" class="flex h-11 items-center">
+      <img src="/logos/logo_light_trimmed.svg" alt="MRover home" class="h-7 w-auto md:h-8" width="156" height="32" />
+    </a>
 
-      <nav class="hidden md:flex items-center space-x-6 font-mono">
-        {
-          visiblePages.map((page) => (
-            <a
-              href={page.url}
-              aria-current={currentPath === page.url ? 'page' : undefined}
-              class="text-sm font-semibold uppercase text-mrover-accent transition-colors aria-[current=page]:underline aria-[current=page]:underline-offset-4"
-            >
-              {page.title.replace(/ /g, '_')}
-            </a>
-          ))
-        }
-      </nav>
-
-      <div class="md:hidden">
-        <div class="relative">
-          <button id="mobile-menu-button" class="p-2 text-gray-200 hover:text-mrover-accent cursor-pointer" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
-            <svg viewBox="0 0 24 24" class="w-6 h-6" fill="currentColor">
-              <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"></path>
-            </svg>
-          </button>
-
-          <div
-            id="mobile-menu"
-            class="hidden absolute right-0 top-full mt-2 w-48 bg-black border border-mrover-accent rounded-lg shadow-lg shadow-mrover-accent/30 overflow-hidden opacity-0 scale-95 transition-all duration-200 origin-top-right font-mono"
+    <nav class="hidden items-center gap-8 md:flex" aria-label="Main">
+      {
+        pages.map((page) => (
+          <a
+            href={page.url}
+            aria-current={currentPath === page.url ? "page" : undefined}
+            class="nav-link py-2 font-medium text-bone"
           >
-            {
-              visiblePages.map((page) => (
-                <a
-                  href={page.url}
-                  aria-current={currentPath === page.url ? 'page' : undefined}
-                  class="block px-4 py-3 text-sm font-semibold uppercase text-mrover-accent hover:bg-mrover-accent/10 transition-colors aria-[current=page]:bg-mrover-accent/10"
-                >
-                  {page.title.replace(/ /g, '_')}
-                </a>
-              ))
-            }
-          </div>
-        </div>
-      </div>
-    </div>
+            {page.title}
+          </a>
+        ))
+      }
+    </nav>
+
+    <button
+      type="button"
+      class="menu-button -mr-3 grid h-11 w-11 place-items-center text-bone md:hidden"
+      popovertarget="mobile-menu"
+      aria-label="Menu"
+    >
+      <svg viewBox="0 0 24 24" class="h-6 w-6" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M3 8h18M3 16h18"></path>
+      </svg>
+    </button>
   </div>
 </header>
 
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const button = document.getElementById('mobile-menu-button');
-    const menu = document.getElementById('mobile-menu');
+<nav id="mobile-menu" popover aria-label="Mobile">
+  {
+    pages.map((page) => (
+      <a
+        href={page.url}
+        aria-current={currentPath === page.url ? "page" : undefined}
+        class="block border-b border-seam px-5 py-4 font-display text-xl font-bold text-bone aria-[current=page]:text-accent"
+      >
+        {page.title}
+      </a>
+    ))
+  }
+</nav>
 
-    if (button && menu) {
-      button.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isHidden = menu.classList.contains('hidden');
+<style>
+  .nav-link {
+    background: linear-gradient(var(--color-accent), var(--color-accent)) no-repeat left calc(100% - 0.3rem) / 0 2px;
+    transition: background-size 300ms var(--ease-settle);
+  }
 
-        if (isHidden) {
-          menu.classList.remove('hidden');
-          button.setAttribute('aria-expanded', 'true');
-          setTimeout(() => {
-            menu.classList.remove('opacity-0', 'scale-95');
-            menu.classList.add('opacity-100', 'scale-100');
-          }, 10);
-        } else {
-          menu.classList.remove('opacity-100', 'scale-100');
-          menu.classList.add('opacity-0', 'scale-95');
-          button.setAttribute('aria-expanded', 'false');
-          setTimeout(() => {
-            menu.classList.add('hidden');
-          }, 200);
-        }
-      });
+  .nav-link:hover,
+  .nav-link[aria-current="page"] {
+    background-size: 100% 2px;
+  }
 
-      document.addEventListener('click', (e) => {
-        if (!menu.contains(e.target as Node) && !button.contains(e.target as Node)) {
-          menu.classList.remove('opacity-100', 'scale-100');
-          menu.classList.add('opacity-0', 'scale-95');
-          button.setAttribute('aria-expanded', 'false');
-          setTimeout(() => {
-            menu.classList.add('hidden');
-          }, 200);
-        }
-      });
+  #mobile-menu {
+    inset: 4rem 0 auto;
+    width: 100%;
+    background: var(--color-ground);
+    border-top: 1px solid var(--color-seam);
+    opacity: 0;
+    transform: translateY(-0.75rem);
+    transition:
+      opacity 200ms,
+      transform 300ms var(--ease-settle),
+      display 300ms allow-discrete,
+      overlay 300ms allow-discrete;
+  }
+
+  #mobile-menu:popover-open {
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    #mobile-menu:popover-open {
+      opacity: 0;
+      transform: translateY(-0.75rem);
     }
-  });
+  }
+</style>
+
+<script>
+  const header = document.getElementById("site-header");
+  const syncScrolled = (): void => {
+    header?.toggleAttribute("data-scrolled", window.scrollY > 24);
+  };
+  syncScrolled();
+  window.addEventListener("scroll", syncScrolled, { passive: true });
 </script>

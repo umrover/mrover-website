@@ -1,153 +1,161 @@
 @import "tailwindcss";
 @import "@fontsource-variable/space-grotesk";
-@import "@fontsource-variable/jetbrains-mono";
-@import "@fontsource-variable/orbitron";
 @import "./panchang.css";
 
-html {
-  font-size: 16px;
+@view-transition {
+  navigation: auto;
 }
 
 @theme {
-  /* MRover Brand Colors */
-  --color-michigan-blue: #00274c;
-  --color-michigan-maize: #fbc421;
-  --color-mrover-base: #003d6b;
-  --color-mrover-accent: #FF8C00;
+  --color-ground: #0d0a09;
+  --color-raised: #171210;
+  --color-seam: #2e2521;
+  --color-bone: #f3ebe4;
+  --color-dust: #b5a79c;
+  --color-accent: #ff8c00;
+  --color-accent-bright: #ffa333;
 
-  /* Semantic Surface Colors */
-  --color-surface-dark: #0a0808;
-  --color-space-navy: #0c2340;
-  --color-label-blue: #4a8fc8;
+  --font-sans: "Space Grotesk Variable", system-ui, sans-serif;
+  --font-display: "Panchang", "Space Grotesk Variable", system-ui, sans-serif;
 
-  --color-grey: #828282;
-  --color-grey-light: #d3d3d3;
-  --color-grey-dark: #3f3f3f;
-
-  /* Font Families */
-  --font-sans: "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
-  --font-display: "Panchang", system-ui, sans-serif;
-  --font-orbitron: "Orbitron Variable", "Orbitron", sans-serif;
-
-  /* Layout */
-  --max-width-content: 1200px;
-  --max-width-rovers: 1600px;
-
-  /* Spacing */
-  --spacing-unit: 30px;
-  --spacing-section-y: 7rem;
-
-  /* Breakpoints */
-  --breakpoint-palm: 910px;
-  --breakpoint-rovers-max: 1050px;
-  --breakpoint-touchscreen: 500px;
-
-  /* Shadows */
-  --shadow-glow-accent: 0 0 30px -5px rgba(255, 140, 0, 0.15);
-  --shadow-card-hover: 0 20px 40px rgba(0, 0, 0, 0.4);
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
-  body, h1, h2, h3, h4, h5, h6, p, blockquote, pre, hr, dl, dd, ol, ul, figure {
-    margin: 0;
-    padding: 0;
+  html {
+    background: var(--color-ground);
+    color-scheme: dark;
+    accent-color: var(--color-accent);
+    scrollbar-color: #4a3d36 transparent;
+    scroll-padding-top: 5rem;
   }
 
-  figure > img {
-    display: block;
+  body {
+    background: var(--color-ground);
+    color: var(--color-dust);
+    overflow-x: clip;
   }
 
-  ul, ol {
-    margin-left: 30px;
+  h1,
+  h2,
+  h3 {
+    color: var(--color-bone);
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
   }
 
-  li > ul, li > ol {
-    margin-bottom: 0;
+  p {
+    text-wrap: pretty;
   }
 
-  blockquote {
-    color: #828282;
-    border-left: 4px solid #d3d3d3;
-    padding-left: 15px;
-    font-size: 18px;
-    letter-spacing: -1px;
-    font-style: italic;
+  ::selection {
+    background: var(--color-accent);
+    color: #000;
   }
 
-  blockquote > :last-child {
-    margin-bottom: 0;
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
   }
 
-  pre, code {
-    font-size: 15px;
-    border: 1px solid #d3d3d3;
-    border-radius: 3px;
-    background-color: #eef;
-    color: #111;
-  }
-
-  code {
-    padding: 1px 5px;
-  }
-
-  pre {
-    padding: 8px 12px;
-    overflow-x: auto;
-  }
-
-  pre > code {
-    border: 0;
-    padding-right: 0;
-    padding-left: 0;
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  label[for] {
+    cursor: pointer;
   }
 }
 
-/* Dark page styles for pages with dark backgrounds */
-.dark-page {
-  background: var(--color-surface-dark);
-  color: white;
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 84rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .title-page {
+    font-size: clamp(2.1rem, 5.6vw, 4.75rem);
+  }
+
+  .title-section {
+    font-size: clamp(1.65rem, 3.4vw, 2.9rem);
+  }
+
+  .lede {
+    font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+    line-height: 1.6;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding-inline: 1.5rem;
+    border: 1px solid #6a5a50;
+    color: var(--color-bone);
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+      background-color 200ms,
+      border-color 200ms,
+      color 200ms;
+  }
+
+  .button:hover {
+    border-color: var(--color-bone);
+    background: rgb(243 235 228 / 0.08);
+  }
+
+  .button-primary {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: #140a00;
+  }
+
+  .button-primary:hover {
+    border-color: var(--color-accent-bright);
+    background: var(--color-accent-bright);
+  }
+
+  .link {
+    color: var(--color-bone);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+    transition: color 200ms;
+  }
+
+  .link:hover {
+    color: var(--color-accent);
+  }
 }
 
-.dark-page header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  backdrop-filter: none;
+.scene-enter {
+  animation: scene-enter 900ms ease-out both;
 }
 
-.center {
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* Shared Animations */
-@keyframes blink {
-  0%, 50% { opacity: 1; }
-  51%, 100% { opacity: 0; }
-}
-
-@keyframes fade {
-  from { opacity: 0.4; }
-  to { opacity: 1; }
-}
-
-@keyframes char-reveal {
-  0% {
+@keyframes scene-enter {
+  from {
     opacity: 0;
-    transform: translateY(100%) rotateX(-90deg);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) rotateX(0deg);
   }
 }
 
-.animate-fade {
-  animation: fade 0.5s;
+.scripted [data-reveal] {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition:
+    opacity 700ms ease-out,
+    transform 900ms var(--ease-settle);
+}
+
+.scripted [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
 }

@@ -1,20 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Full model processing pipeline for wireframe-rendered 3D models.
-# Strips textures/materials, optimizes geometry, and applies Draco compression.
-#
-# Usage:
-#   ./scripts/process-model.sh <input.glb> <output.glb>
-#   ./scripts/process-model.sh <input.glb> <output.glb> --keep-materials
-#
-# Options:
-#   --keep-materials  Skip the strip step (keep textures, materials, normals)
-#
-# Pipeline: strip -> weld -> join -> simplify -> flatten -> dedup -> prune -> draco
-#
-# Requires: @gltf-transform/cli, @gltf-transform/core, draco3dgltf (devDependencies)
-
 if [ $# -lt 2 ]; then
   echo "Usage: $0 <input.glb> <output.glb> [--keep-materials]"
   echo ""

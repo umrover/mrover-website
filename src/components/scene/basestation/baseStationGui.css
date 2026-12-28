@@ -1,0 +1,681 @@
+/* Sizes and colors are copied from the real GUI's dark theme. One --u is one of its pixels. */
+.gui {
+  position: absolute;
+  z-index: 1;
+  inset: max(13svh, 5rem) 4rem auto max(40%, 50% - 10rem);
+  height: min(80svh, 100svh - 6rem);
+  container-type: size;
+  translate: calc((1 - var(--slide, 0)) * (110% + 4rem));
+}
+
+/* A ThinkPad T14, 317.5 by 227 mm with a 16:10 screen. The lid ends up flat to the page, so the GUI stays sharp. */
+.laptop {
+  --w: min(96cqw, 112cqh);
+  --tilt: 80deg;
+  --thickness: calc(var(--w) * 0.02);
+  position: relative;
+  width: var(--w);
+  margin-inline: auto;
+  perspective: calc(var(--w) * 5);
+  perspective-origin: 50% 45%;
+}
+
+.laptop-lid,
+.laptop-deck {
+  transform-style: preserve-3d;
+}
+
+.laptop-lid {
+  position: relative;
+  border: solid #0c0c0d;
+  border-width: calc(var(--w) * 0.026) calc(var(--w) * 0.018) calc(var(--w) * 0.044);
+  transform-origin: bottom;
+  transform: rotateX(calc((1 - var(--open, 0)) * (var(--tilt) - 179deg)));
+  backface-visibility: hidden;
+}
+
+.laptop-cover {
+  position: absolute;
+  inset: calc(var(--w) * -0.026) calc(var(--w) * -0.018) calc(var(--w) * -0.044);
+  background: linear-gradient(#2a2a2d, #19191b);
+  transform: translateZ(calc(var(--thickness) * -1)) rotateY(180deg);
+  backface-visibility: hidden;
+}
+
+.laptop-lid::before,
+.laptop-deck::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: var(--thickness);
+  background: #101011;
+  transform-origin: top;
+  transform: rotateX(-90deg);
+}
+
+.laptop-lid::before {
+  inset: calc(var(--w) * -0.026) calc(var(--w) * -0.018) auto;
+}
+
+.laptop-deck {
+  position: absolute;
+  top: calc(100% - 1px);
+  width: 100%;
+  background: #1f1f22;
+  transform-origin: top;
+  transform: rotateX(var(--tilt));
+}
+
+.laptop-deck::after {
+  top: 100%;
+  height: calc(var(--w) * 0.035);
+}
+
+.laptop-deck svg {
+  display: block;
+  width: 100%;
+}
+
+.gui-screen {
+  --u: calc(var(--w) * 0.964 / 1280);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 16 / 10;
+  outline: 3px solid #0c0c0d;
+  outline-offset: -1px;
+  backface-visibility: hidden;
+  overflow: hidden;
+  color: #fff;
+  font-family: "JetBrains Mono", "Fira Code", Consolas, Monaco, ui-monospace, monospace;
+  font-size: calc(var(--u) * 14);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.gui-screen::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: #060607;
+  opacity: calc(1 - var(--lit, 0));
+}
+
+.gui-bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  height: calc(var(--u) * 60);
+  padding-inline: calc(var(--u) * 14) calc(var(--u) * 8);
+  border-bottom: 1px solid #ffffff1a;
+  background: #2b3035;
+}
+
+.gui-page {
+  font-size: calc(var(--u) * 22);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.gui-box {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  gap: calc(var(--u) * 5);
+  margin-block: calc(var(--u) * 7);
+  padding-inline: calc(var(--u) * 8);
+  border: calc(var(--u) * 2) solid #ffffff1a;
+  border-radius: calc(var(--u) * 4) !important;
+}
+
+.gui-stack {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: calc(var(--u) * 3);
+  line-height: 1.15;
+}
+
+.gui-topics {
+  display: flex;
+  align-self: stretch;
+  gap: calc(var(--u) * 4);
+}
+
+.gui-icon {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+}
+
+.gui-dim {
+  opacity: 0.25;
+}
+
+.gui-muted,
+.gui-label {
+  color: #adb5bd;
+}
+
+.gui-label {
+  font-size: calc(var(--u) * 12);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.gui-dot {
+  display: block;
+  flex-shrink: 0;
+  width: calc(var(--u) * 16);
+  height: calc(var(--u) * 16);
+  border-radius: 50% !important;
+  background: #40a02b;
+}
+
+.gui-dot[data-tone="danger"] {
+  background: #d20f39;
+}
+
+.gui-dot[data-tone="idle"] {
+  background: #4a5568;
+}
+
+.gui-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: calc(var(--u) * 8);
+  padding: calc(var(--u) * 8);
+  overflow: hidden;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: repeat(6, minmax(0, 1fr)) repeat(2, minmax(0, 1.28fr)) repeat(4, minmax(0, 1fr));
+  grid-template-areas:
+    "hole hole hole hole hole hole map map map map map map"
+    "hole hole hole hole hole hole map map map map map map"
+    "hole hole hole hole hole hole map map map map map map"
+    "hole hole hole hole hole hole map map map map map map"
+    "odometry odometry odometry odometry odometry odometry map map map map map map"
+    "odometry odometry odometry odometry odometry odometry map map map map map map"
+    "arm arm arm gimbal gimbal drive course course course course course course"
+    "arm arm arm gimbal gimbal drive course course course course course course"
+    "joints joints joints wheels wheels wheels course course course course course course"
+    "joints joints joints wheels wheels wheels course course course course course course"
+    "joints joints joints wheels wheels wheels course course course course course course"
+    "joints joints joints wheels wheels wheels course course course course course course";
+}
+
+.gui-island {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 6);
+  min-width: 0;
+  min-height: 0;
+  padding: calc(var(--u) * 8);
+  overflow: hidden;
+  border-radius: calc(var(--u) * 6) !important;
+  background: #212529;
+}
+
+/* The page color is this shadow, so the hole stays see-through. */
+.gui-hole {
+  position: relative;
+  grid-area: hole;
+  border-radius: calc(var(--u) * 6) !important;
+  box-shadow: 0 0 0 100vmax #1a1d20;
+}
+
+.gui-tools {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  gap: calc(var(--u) * 4);
+  padding: calc(var(--u) * 8);
+}
+
+.gui-tool {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 5);
+  padding: calc(var(--u) * 5) calc(var(--u) * 8);
+  border: calc(var(--u) * 2) solid #ffffff1a;
+  border-radius: calc(var(--u) * 6) !important;
+  background: #2b3035d9;
+  font-size: calc(var(--u) * 12);
+}
+
+.gui-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 4);
+  white-space: normal;
+}
+
+.gui-title {
+  font-size: calc(var(--u) * 15);
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.gui-odometry {
+  display: flex;
+  height: 100%;
+}
+
+.gui-column {
+  flex: 2 1 0;
+  min-width: max-content;
+  padding: calc(var(--u) * 8) calc(var(--u) * 9);
+  border-left: 1px solid #ffffff1a;
+}
+
+.gui-column:first-child {
+  flex-grow: 3;
+  border: 0;
+}
+
+.gui-column-title {
+  margin-bottom: calc(var(--u) * 7);
+  font-size: calc(var(--u) * 15);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.6;
+}
+
+.gui-reading {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 5);
+  margin-bottom: calc(var(--u) * 5);
+  font-size: calc(var(--u) * 15);
+  line-height: 1.1;
+}
+
+.gui-reading .gui-muted:first-child {
+  text-transform: uppercase;
+}
+
+.gui-value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.gui-value:last-child,
+.gui-unit {
+  margin-left: auto;
+}
+
+.gui-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--u) * 27);
+  padding-inline: calc(var(--u) * 10);
+  border-radius: calc(var(--u) * 4) !important;
+  background: #5c5f77;
+  font-size: calc(var(--u) * 11);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.gui-button-icon {
+  width: calc(var(--u) * 27);
+  padding: 0;
+  font-size: calc(var(--u) * 14);
+}
+
+.gui-button[data-tone="success"] {
+  background: #40a02b;
+}
+
+.gui-button[data-tone="danger"] {
+  background: #d20f39;
+}
+
+.gui-button[data-tone="info"] {
+  background: #179299;
+}
+
+.gui-button[data-tone="primary"] {
+  background: #1e66f5;
+}
+
+.gui-modes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: calc(var(--u) * 2) solid #40a02b;
+  border-radius: calc(var(--u) * 4) !important;
+  color: #40a02b;
+  font-size: calc(var(--u) * 11);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.gui-modes span {
+  padding-block: calc(var(--u) * 5);
+}
+
+.gui-modes span + span {
+  border-left: calc(var(--u) * 2) solid #40a02b;
+}
+
+.gui-modes [data-active] {
+  background: #40a02b;
+  color: #fff;
+}
+
+.gui-gamepad,
+.gui-joystick {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  fill: none;
+}
+
+.gui-gamepad {
+  stroke: #6c757d;
+  stroke-width: 2;
+}
+
+.gui-gamepad text {
+  fill: #6c757d;
+  stroke: none;
+  font-size: 10px;
+  text-anchor: middle;
+}
+
+.gui-gimbal p,
+.gui-gimbal div {
+  display: flex;
+  gap: calc(var(--u) * 4);
+}
+
+.gui-gimbal p {
+  position: relative;
+  justify-content: center;
+  margin-bottom: calc(var(--u) * 4);
+}
+
+.gui-gimbal .gui-label {
+  position: absolute;
+  left: 0;
+}
+
+.gui-gimbal b,
+.gui-gimbal div span {
+  border: calc(var(--u) * 2) solid #495057;
+  border-radius: calc(var(--u) * 4) !important;
+  font-size: calc(var(--u) * 12);
+  text-align: center;
+}
+
+.gui-gimbal b {
+  padding-inline: calc(var(--u) * 7);
+  background: #2b3035;
+}
+
+.gui-gimbal div span {
+  flex: 1;
+  padding-block: calc(var(--u) * 4);
+  color: #7b879b;
+  font-size: calc(var(--u) * 10);
+  font-weight: 600;
+}
+
+.gui-table {
+  display: grid;
+  align-content: start;
+  font-size: calc(var(--u) * 12);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.gui-table > span {
+  padding: calc(var(--u) * 5) calc(var(--u) * 5);
+  border-bottom: calc(var(--u) * 2) solid #ffffff1a;
+}
+
+.gui-table > .gui-table-head {
+  background: #343a40;
+  color: #adb5bd;
+  font-size: calc(var(--u) * 11);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.gui-table > [data-first] {
+  font-weight: 700;
+  text-align: left;
+}
+
+/* Rounding pushes small text off center when a line height is set. */
+.gui-button,
+.gui-tool,
+.gui-modes,
+.gui-input,
+.gui-gimbal {
+  line-height: normal;
+}
+
+.gui-island:nth-child(5) .gui-title {
+  font-size: calc(var(--u) * 12);
+  letter-spacing: 0;
+}
+
+.gui-map {
+  grid-area: map;
+  padding: 0;
+}
+
+.gui-map canvas,
+.gui-map > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gui-zoom {
+  position: absolute;
+  top: calc(var(--u) * 10);
+  left: calc(var(--u) * 10);
+  background: #fff;
+  color: #000;
+  font-size: calc(var(--u) * 20);
+  font-weight: 700;
+  line-height: calc(var(--u) * 30);
+  text-align: center;
+}
+
+.gui-zoom span {
+  display: block;
+  width: calc(var(--u) * 30);
+}
+
+.gui-zoom span + span {
+  border-top: 1px solid #ccc;
+}
+
+.gui-scale {
+  position: absolute;
+  bottom: calc(var(--u) * 6);
+  left: calc(var(--u) * 6);
+  width: calc(var(--u) * 66);
+  padding-left: calc(var(--u) * 5);
+  border: calc(var(--u) * 2) solid #777;
+  border-top: 0;
+  background: #ffffffcc;
+  color: #000;
+  font-size: calc(var(--u) * 11);
+}
+
+.gui-course {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--u) * 20);
+  height: 100%;
+}
+
+.gui-course > div {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 8);
+  min-height: 0;
+}
+
+.gui-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: calc(var(--u) * 32);
+  border-bottom: calc(var(--u) * 2) solid #ffffff1a;
+}
+
+.gui-form,
+.gui-record,
+.gui-list > div {
+  border: 1px solid #ffffff1a;
+  border-radius: calc(var(--u) * 4) !important;
+}
+
+.gui-form {
+  display: grid;
+  gap: calc(var(--u) * 10);
+  padding: calc(var(--u) * 11);
+}
+
+.gui-form p,
+.gui-record {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 8);
+}
+
+.gui-record {
+  padding: calc(var(--u) * 7);
+}
+
+.gui-input {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  padding: calc(var(--u) * 5) calc(var(--u) * 7);
+  border: calc(var(--u) * 2) solid #495057;
+  border-radius: calc(var(--u) * 4) !important;
+  background: #2b3035;
+  font-size: calc(var(--u) * 12);
+}
+
+.gui-input[data-unit]::after {
+  content: attr(data-unit);
+  color: #adb5bd;
+}
+
+.gui-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 14);
+  padding: calc(var(--u) * 8);
+  border: 1px solid #ffffff1a;
+  background: #1a1d20;
+}
+
+.gui-list > div {
+  display: grid;
+  gap: calc(var(--u) * 8);
+  padding: calc(var(--u) * 8);
+  background: #2b3035;
+}
+
+.gui-list > [data-drone] {
+  border-color: #89b4fa;
+  background: #89b4fa0d;
+}
+
+.gui-list p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(var(--u) * 4);
+}
+
+.gui-list .gui-button {
+  flex: 1;
+  padding: 0;
+}
+
+.gui-list .gui-coordinates {
+  justify-content: flex-start;
+  color: #adb5bd;
+  font-size: calc(var(--u) * 11);
+}
+
+.gui-coordinates b {
+  color: #fff;
+  font-size: calc(var(--u) * 13);
+}
+
+@media (height < 36rem) and (orientation: landscape) {
+  .gui-screen {
+    --u: calc(var(--w) * 0.964 / 760);
+  }
+
+  .gui-grid {
+    grid-template: "hole map" minmax(0, 1fr) "odometry odometry" auto / 1fr 1fr;
+  }
+
+  .gui-wide,
+  .gui-map .gui-tool:nth-child(n + 3),
+  .gui-island:nth-child(n + 3):not(.gui-map) {
+    display: none;
+  }
+
+  .gui-topics {
+    margin-left: auto;
+  }
+}
+
+@media (orientation: portrait) {
+  .gui {
+    inset: 4.5rem 0 auto;
+    height: max(50svh, 100svh - 22.5rem);
+  }
+}
+
+@media (orientation: portrait) and (width < 50rem) {
+  .laptop {
+    --w: min(86cqw, 88cqh);
+    --tilt: 68deg;
+  }
+
+  .gui-screen {
+    --u: calc(var(--w) * 0.964 / 540);
+  }
+
+  .gui-grid {
+    grid-template: "hole" minmax(0, 1fr) "odometry" auto / 1fr;
+  }
+
+  .gui-wide,
+  .gui-column[data-wide],
+  .gui-island:nth-child(n + 3) {
+    display: none;
+  }
+
+  .gui-topics {
+    margin-left: auto;
+  }
+}

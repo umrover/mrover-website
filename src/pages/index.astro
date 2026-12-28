@@ -1,219 +1,148 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { StarsBackground } from "@/components/StarsBackground";
+import { HeroScene } from "@/components/scene/HeroScene";
 ---
 
 <BaseLayout
   title="MRover - University of Michigan Mars Rover Team"
   description="MRover is a student-run engineering team at the University of Michigan that designs, builds, and operates Mars rovers for the University Rover Challenge and the Canadian International Rover Challenge."
-  image="https://mrover.org/images/SAR_GOBLUESHOT.webp"
 >
-  <div class="fixed inset-0 bg-black -z-20"></div>
-  <StarsBackground client:only="react" />
-
   <main id="main-content">
-  <div class="relative flex flex-col items-center justify-center text-center py-36 md:py-48">
-    <div class="relative z-10 px-6 flex flex-col items-center gap-7">
-      <h1 class="sr-only">MRover - University of Michigan Mars Rover Team</h1>
-      <img
-        src="/logos/logo_light_trimmed.svg"
-        alt="MRover"
-        class="hero-item w-[min(78vw,420px)] h-auto"
-        style="--delay: 0.15s"
-      />
-      <p class="hero-item text-white/45 font-mono text-xs sm:text-sm tracking-[0.25em] uppercase" style="--delay: 0.4s">
-        University of Michigan · Mars Rover Team
-      </p>
-      <div class="hero-item flex flex-wrap gap-3 justify-center" style="--delay: 0.6s">
-        <a href="/join" class="px-7 py-3 text-sm font-semibold uppercase tracking-widest text-black bg-mrover-accent rounded hover:bg-[#ff9f2f] transition-colors duration-200">
-          Join the Team
-        </a>
-        <a href="/rovers" class="px-7 py-3 text-sm font-semibold uppercase tracking-widest text-white border border-white/20 rounded hover:border-mrover-accent/60 transition-colors duration-200">
-          Our Rovers
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <div class="font-sans">
-
-    <!-- WHO WE ARE — image bleeds to container right edge -->
-    <section class="relative overflow-hidden">
-      <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#1a3a5c]/70 to-transparent pointer-events-none"></div>
-
-      <div class="relative max-w-[1400px] mx-auto py-24 md:py-32">
-        <div class="relative max-w-6xl mx-auto px-6 md:px-12 z-10">
-          <div class="grid md:grid-cols-2">
-            <div class="space-y-6 md:pr-16" data-fade-in>
-              <h2 class="text-4xl md:text-5xl font-bold text-white leading-tight tracking-wide font-display">WHO WE ARE</h2>
-              <p class="text-white/70 text-lg leading-relaxed">
-                <span class="text-mrover-accent font-semibold">Student-run, multidisciplinary team</span> building rovers for Mars exploration. We unite students across all years and majors, from Engineering to LSA, to inspire passion for space and develop engineering excellence.
-              </p>
-              <a href="/about" class="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white border border-white/20 rounded hover:border-mrover-accent/60 transition-colors duration-200">
-                Meet the Team &rarr;
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- image: normal flow on mobile, absolute within capped container on tablet+ -->
-        <div class="relative mt-10 px-6 md:px-0 md:absolute md:right-0 md:top-0 md:bottom-0 md:w-[54%] md:mt-0 overflow-hidden" data-fade-in data-delay="0.15">
-          <img src="/images/SAR_GOBLUESHOT.webp" alt="MRover team at competition" class="w-full h-60 sm:h-72 md:h-full object-cover object-top" />
-          <div class="absolute inset-y-0 left-0 w-2/5 bg-gradient-to-r from-[#0a0808] to-transparent hidden md:block pointer-events-none"></div>
-          <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0a0808]/60 to-transparent pointer-events-none"></div>
+    <section class="hero relative flex h-svh min-h-144 items-end overflow-hidden">
+      <HeroScene client:only="react" />
+      <div class="hero-shade pointer-events-none absolute inset-0"></div>
+      <div class="shell pointer-events-none relative pb-12 md:pb-20">
+        <h1 class="hero-item title-page">Michigan <span class="md:block">Mars Rover</span> Team</h1>
+        <div class="hero-item pointer-events-auto mt-8 flex w-fit flex-wrap gap-3" style="--delay: 120ms">
+          <a href="/join" class="button button-primary">Join the team</a>
+          <a href="/rovers" class="button">See the rovers</a>
         </div>
       </div>
     </section>
 
-    <!-- 02: WHAT WE DO — cinematic centered video -->
-    <section class="py-24 md:py-32 relative">
-      <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#1a3a5c]/70 to-transparent pointer-events-none"></div>
-      <div class="max-w-5xl mx-auto px-6 lg:px-12">
-        <div class="text-center space-y-5 mb-10" data-fade-in>
-          <h2 class="text-4xl md:text-5xl font-bold text-white leading-tight font-display">WHAT WE DO</h2>
-          <p class="text-white/70 text-lg leading-relaxed max-w-xl mx-auto">
-            We're a competition-oriented team aiming to win the <span class="text-mrover-accent font-semibold">University Rover Challenge (URC)</span> at Mars Desert Research Station, Utah. We compete against teams from around the world at URC, and secured <span class="text-mrover-accent font-semibold">5th place</span> with Phil!
+    <section class="shell grid items-center gap-12 py-24 md:grid-cols-[1fr_minmax(0,30rem)] md:gap-20 md:py-36">
+      <div data-reveal>
+        <h2 class="title-section">Who we are</h2>
+        <p class="lede mt-6 max-w-xl">
+          A student-run team that designs and builds Mars rovers. Our members come from all years and majors, from
+          Engineering to LSA.
+        </p>
+        <a href="/about" class="link mt-8 inline-block">Meet the subteams</a>
+      </div>
+      <img
+        data-reveal
+        src="/images/SAR_GOBLUESHOT.webp"
+        alt="MRover members standing in the shape of a block M, seen from above"
+        width="1208"
+        height="1356"
+        loading="lazy"
+        class="h-auto w-full"
+      />
+    </section>
+
+    <section class="border-y border-seam bg-raised py-24 md:py-36">
+      <div class="shell">
+        <div class="grid gap-6 md:grid-cols-2 md:gap-20" data-reveal>
+          <h2 class="title-section">What we do</h2>
+          <p class="lede max-w-xl">
+            We compete in the University Rover Challenge at the Mars Desert Research Station in Utah. Our 2026 rover,
+            Phil, finished <strong class="font-semibold text-bone">5th</strong>.
           </p>
         </div>
-        <div class="relative aspect-video" data-fade-in data-delay="0.1">
-          <div class="absolute inset-x-0 top-0 h-px bg-mrover-accent/30"></div>
-          <div class="absolute inset-x-0 bottom-0 h-px bg-mrover-accent/30"></div>
+        <div class="mt-12 aspect-video bg-black md:mt-16" data-reveal>
           <iframe
-            class="w-full h-full"
+            class="h-full w-full"
             src="https://www.youtube-nocookie.com/embed/14LiaP-vALA"
-            title="MRover Video"
+            title="MRover video"
             loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen></iframe>
         </div>
-        <div class="mt-7 text-center" data-fade-in data-delay="0.15">
-          <a href="/rovers" class="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white border border-white/20 rounded hover:border-mrover-accent/60 transition-colors duration-200">
-            Explore Our Rovers &rarr;
-          </a>
-        </div>
       </div>
     </section>
 
-    <!-- WHERE WE ARE — image bleeds to container left edge -->
-    <section class="relative overflow-hidden">
-      <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#1a3a5c]/70 to-transparent pointer-events-none"></div>
-
-      <div class="relative max-w-[1400px] mx-auto py-24 md:py-32">
-        <!-- image: normal flow on mobile (shows above text), absolute within capped container on tablet+ -->
-        <div class="relative mb-10 px-6 md:px-0 md:absolute md:left-0 md:top-0 md:bottom-0 md:w-[50%] md:mb-0 overflow-hidden" data-fade-in>
-          <img src="/images/pit.webp" alt="MRover workspace at Wilson Center" class="w-full h-60 sm:h-72 md:h-full object-cover" />
-          <div class="absolute inset-y-0 right-0 w-2/5 bg-gradient-to-l from-[#0a0808] to-transparent hidden md:block pointer-events-none"></div>
-          <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0a0808]/60 to-transparent pointer-events-none"></div>
-        </div>
-
-        <div class="relative max-w-6xl mx-auto px-6 md:px-12 z-10">
-          <div class="grid md:grid-cols-2">
-            <div class="hidden md:block"></div>
-            <div class="space-y-6 md:pl-12" data-fade-in data-delay="0.15">
-              <h2 class="text-4xl md:text-5xl font-bold text-white leading-tight tracking-wide font-display">WHERE WE ARE</h2>
-              <p class="text-white/70 text-lg leading-relaxed">
-                Find us at the <span class="text-white font-medium">Wilson Center</span> on North Campus throughout the week.
-              </p>
-              <p class="text-white/70 text-lg leading-relaxed">
-                Weekly team meetings: <span class="text-mrover-accent font-semibold">Sundays at 12pm</span> in <span class="text-white font-medium">1109 FXB</span>. Stop by anytime!
-              </p>
-              <a
-                href="https://www.google.com/maps/place/Wilson+Student+Team+Project+Center/@42.2932393,-83.7113722,19.82z"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white border border-white/20 rounded hover:border-mrover-accent/60 transition-colors duration-200"
-              >
-                <svg class="w-4 h-4 text-mrover-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                </svg>
-                Wilson Student Team Project Center
-              </a>
-            </div>
+    <section class="shell grid items-center gap-12 py-24 md:grid-cols-[minmax(0,1.2fr)_1fr] md:gap-20 md:py-36">
+      <img
+        data-reveal
+        src="/images/pit.webp"
+        alt="MRover workspace at the Wilson Center, with a rover sketched on the whiteboard"
+        width="1920"
+        height="1322"
+        loading="lazy"
+        class="h-auto w-full"
+      />
+      <div data-reveal>
+        <h2 class="title-section">Where we are</h2>
+        <dl class="mt-8 divide-y divide-seam border-y border-seam">
+          <div class="py-5">
+            <dt class="text-sm">Team meeting</dt>
+            <dd class="mt-1 text-lg font-medium text-bone">Sundays at 12pm, 1109 FXB</dd>
           </div>
-        </div>
+          <div class="py-5">
+            <dt class="text-sm">Workspace, all week</dt>
+            <dd class="mt-1 text-lg font-medium text-bone">Wilson Center, North Campus</dd>
+          </div>
+        </dl>
+        <p class="mt-6">Stop by anytime.</p>
+        <a
+          href="https://www.google.com/maps/place/Wilson+Student+Team+Project+Center/@42.2932393,-83.7113722,19.82z"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link mt-4 inline-block">Open in Google Maps</a
+        >
       </div>
     </section>
 
-    <!-- GET INVOLVED -->
-    <section class="py-24 md:py-32 relative">
-      <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#1a3a5c]/70 to-transparent pointer-events-none"></div>
-      <div class="max-w-6xl mx-auto px-6 lg:px-12 relative z-10">
-        <div class="text-center mb-12" data-fade-in>
-          <h2 class="text-4xl md:text-5xl font-bold text-white leading-tight tracking-wide font-display">GET INVOLVED</h2>
-        </div>
-        <div class="grid md:grid-cols-2 gap-8" data-fade-in data-delay="0.1">
-          <a href="/join" class="group block p-8 border border-white/10 rounded-xl hover:border-mrover-accent transition-all duration-300 hover:shadow-[0_0_30px_-10px_rgba(255,140,0,0.2)] bg-white/[0.02]">
-            <div class="flex items-start gap-4">
-              <div class="w-12 h-12 bg-mrover-accent/10 border border-mrover-accent/20 rounded-lg flex items-center justify-center shrink-0 group-hover:bg-mrover-accent transition-all duration-300">
-                <svg class="w-6 h-6 text-mrover-accent group-hover:text-black transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-mrover-accent transition-colors font-display">JOIN US</h3>
-                <p class="text-white/60 leading-relaxed">Passionate about space exploration and engineering? We want you on the team.</p>
-              </div>
-            </div>
-          </a>
-          <a href="/sponsor" class="group block p-8 border border-white/10 rounded-xl hover:border-mrover-accent transition-all duration-300 hover:shadow-[0_0_30px_-10px_rgba(255,140,0,0.2)] bg-white/[0.02]">
-            <div class="flex items-start gap-4">
-              <div class="w-12 h-12 bg-mrover-accent/10 border border-mrover-accent/20 rounded-lg flex items-center justify-center shrink-0 group-hover:bg-mrover-accent transition-all duration-300">
-                <svg class="w-6 h-6 text-mrover-accent group-hover:text-black transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-mrover-accent transition-colors font-display">SPONSOR US</h3>
-                <p class="text-white/60 leading-relaxed">Help us win URC. Every contribution, big or small, makes a difference.</p>
-              </div>
-            </div>
-          </a>
-        </div>
+    <section class="shell pb-24 md:pb-36" aria-label="Get involved">
+      <div class="grid border border-seam md:grid-cols-2">
+        <a href="/join" class="involve border-seam max-md:border-b md:border-r">
+          <h2 class="title-section">Join us</h2>
+        </a>
+        <a href="/sponsor" class="involve">
+          <h2 class="title-section">Sponsor us</h2>
+        </a>
       </div>
     </section>
-
-  </div>
   </main>
 </BaseLayout>
 
 <style>
-  :global(html),
-  :global(body) {
-    overflow-x: hidden;
+  .hero {
+    background: linear-gradient(#0d0a09 12%, #2b1a13 48%, #17100d 54%, #0d0a09);
+  }
+
+  .hero-shade {
+    background: linear-gradient(transparent 82%, var(--color-ground));
   }
 
   .hero-item {
-    opacity: 0;
-    animation: heroFade 0.7s ease forwards;
-    animation-delay: var(--delay, 0s);
+    animation: hero-rise 900ms var(--ease-settle) var(--delay, 0ms) both;
   }
 
-  @keyframes heroFade {
-    from { opacity: 0; transform: translateY(10px); }
-    to   { opacity: 1; transform: translateY(0); }
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
+  }
+
+  .involve {
+    padding: clamp(2.5rem, 5vw, 5rem) clamp(1.25rem, 4vw, 3rem);
+    transition:
+      background-color 300ms,
+      color 300ms;
+  }
+
+  .involve h2 {
+    transition: color 300ms;
+  }
+
+  .involve:hover {
+    background: var(--color-accent);
+    color: #2b1700;
+  }
+
+  .involve:hover h2 {
+    color: #140a00;
   }
 </style>
-
-<script>
-  import gsap from "gsap";
-  import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-  gsap.registerPlugin(ScrollTrigger);
-
-  document.querySelectorAll("[data-fade-in]").forEach((el) => {
-    const delay = parseFloat(el.getAttribute("data-delay") || "0");
-    gsap.from(el, {
-      scrollTrigger: {
-        trigger: el,
-        start: "top 85%",
-        toggleActions: "play none none reverse",
-      },
-      y: 30,
-      opacity: 0,
-      duration: 0.6,
-      delay,
-      ease: "power2.out",
-    });
-  });
-</script>

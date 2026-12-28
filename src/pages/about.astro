@@ -1,32 +1,342 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro'
-import { AboutPage } from '@/components/about/AboutPage'
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import NotPictured from "@/components/NotPictured.astro";
+import { StageGate } from "@/components/scene/mission/StageGate";
+import { BRANCHES, MISSION_STATEMENT } from "@/data/subteams";
 ---
 
 <BaseLayout
   title="About - University of Michigan Mars Rover Team"
   description="Meet the subteams behind MRover: Mechanical, Science, Electrical, and Software."
-  darkPage={true}
-  showFooter={true}
+  showFooter={false}
 >
-  <div class="min-h-screen">
-    <AboutPage client:only="react" />
-  </div>
+  <main id="main-content" class="relative">
+    <div class="stage sticky top-0 h-lvh overflow-clip">
+      <StageGate client:only="react" />
+    </div>
+
+    <div class="chapters">
+      <section data-chapter="team" class="chapter chapter-end">
+        <div data-copy class="chapter-copy">
+          <h1 class="title-page">The team</h1>
+          <p class="lede mt-6">{MISSION_STATEMENT}</p>
+          <ul class="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+            {
+              BRANCHES.map((branch) => (
+                <li>
+                  <a href={`#${branch.id}`} class="link" style={`text-decoration-color: ${branch.accent}`}>
+                    {branch.name}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <section data-chapter="parts" class="chapter chapter-low">
+        <div data-copy class="chapter-copy"><NotPictured /></div>
+      </section>
+
+      {
+        BRANCHES.map((branch) => (
+          <section aria-labelledby={`${branch.id}-title`}>
+            {branch.subteams.map((subteam, index) => (
+              <article
+                data-chapter={subteam.id}
+                class:list={["chapter", { "chapter-long": subteam.id === "navigation" }]}
+              >
+                {index === 0 && <span id={branch.id} tabindex="-1" class="chapter-anchor" />}
+                <span id={subteam.id} tabindex="-1" class="chapter-anchor" />
+                <div data-copy class="chapter-copy">
+                  {index === 0 ? (
+                    <h2 id={`${branch.id}-title`} class="branch-name" style={`color: ${branch.accent}`}>
+                      {branch.name}
+                    </h2>
+                  ) : (
+                    <p class="branch-name" style={`color: ${branch.accent}`}>
+                      {branch.name}
+                    </p>
+                  )}
+                  <h3 class="title-section">{subteam.name}</h3>
+                  <p class="lede mt-5">{subteam.desc}</p>
+                  {subteam.docsUrl && (
+                    <a
+                      href={subteam.docsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="link mt-6 inline-block"
+                      style={`text-decoration-color: ${branch.accent}`}
+                    >
+                      Read the {subteam.name.toLowerCase()} docs
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </section>
+        ))
+      }
+
+      <section data-chapter="finale" class="chapter chapter-end">
+        <div data-copy class="chapter-copy">
+          <h2 class="title-page">Find your subteam</h2>
+          <div class="mt-6"><NotPictured /></div>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="/join" class="button button-primary">Join the team</a>
+            <a href="/sponsor" class="button">Sponsor us</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
 </BaseLayout>
 
 <style is:global>
-  .about-hero-title {
-    opacity: 0;
-    animation: about-fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+  .branch-name {
+    margin-bottom: 0.75rem;
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 1.4vw, 1.25rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
   }
 
-  .about-hero-sub {
-    opacity: 0;
-    animation: about-fade-up 0.7s ease 0.9s forwards;
+  .stage {
+    background: linear-gradient(#0d0a09 12%, #2b1a13 48%, #17100d 54%, #0d0a09);
   }
 
-  @keyframes about-fade-up {
-    from { opacity: 0; transform: translateY(20px); }
-    to   { opacity: 1; transform: translateY(0); }
+  /* Only the text itself takes clicks, so labels behind it stay reachable. */
+  .chapters {
+    position: relative;
+    margin-top: -100lvh;
+    pointer-events: none;
+  }
+
+  .chapter {
+    --chapter-height: 135svh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: var(--chapter-height);
+    max-width: 84rem;
+    margin-inline: auto;
+    padding: 4rem clamp(1.25rem, 4vw, 3rem) 0;
+  }
+
+  .chapter-end {
+    --chapter-height: 100svh;
+  }
+
+  .chapter-long {
+    --chapter-height: 180svh;
+  }
+
+  .chapter-low {
+    align-items: flex-end;
+    padding-bottom: calc((var(--chapter-height) - 100svh) / 2 + 3rem);
+  }
+
+  .chapter-copy {
+    max-width: min(27rem, 34vw);
+    color: #d8ccc2;
+  }
+
+  .chapter-copy > * {
+    pointer-events: auto;
+  }
+
+  .chapter-copy .title-page {
+    font-size: clamp(2.1rem, 4.4vw, 4rem);
+  }
+
+  .chapter-copy .title-section {
+    font-size: clamp(1.65rem, 2.7vw, 2.5rem);
+  }
+
+  .chapter-anchor {
+    position: absolute;
+    top: calc((var(--chapter-height) - 100svh) / 2);
+    outline: none;
+  }
+
+  .stage-shade {
+    background: linear-gradient(90deg, rgb(13 10 9 / 0.86) 8%, rgb(13 10 9 / 0.55) 28%, transparent 40%);
+    pointer-events: none;
+    transition: opacity 500ms;
+  }
+
+  .stage-shade[data-full] {
+    opacity: 0.25;
+  }
+
+  .stage-corners {
+    --stroke: linear-gradient(#ece2d8, #ece2d8);
+    position: absolute;
+    inset: 0 0 auto;
+    height: 100svh;
+    border: solid transparent;
+    border-width: 5.25rem 0.75rem 0.75rem;
+    background:
+      var(--stroke) 0 0 / 1.5rem 2px,
+      var(--stroke) 0 0 / 2px 1.5rem,
+      var(--stroke) 100% 0 / 1.5rem 2px,
+      var(--stroke) 100% 0 / 2px 1.5rem,
+      var(--stroke) 0 100% / 1.5rem 2px,
+      var(--stroke) 0 100% / 2px 1.5rem,
+      var(--stroke) 100% 100% / 1.5rem 2px,
+      var(--stroke) 100% 100% / 2px 1.5rem;
+    background-origin: padding-box;
+    background-repeat: no-repeat;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .stage-status {
+    position: absolute;
+    inset-inline: 0;
+    top: 35%;
+    text-align: center;
+    color: #a8988c;
+  }
+
+  @media (orientation: landscape) {
+    .stage-status {
+      left: 36%;
+      top: 50%;
+    }
+  }
+
+  .mission-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 0.2rem 0.55rem;
+    border-left: 2px solid;
+    background: rgb(13 10 9 / 0.88);
+    color: var(--color-bone);
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    will-change: transform;
+  }
+
+  .mission-label::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    height: var(--leader, 0);
+    border-left: 1px solid rgb(243 235 228 / 0.55);
+  }
+
+  a.mission-label {
+    pointer-events: auto;
+    transition: background-color 150ms;
+  }
+
+  a.mission-label:hover {
+    background: #3a2c25;
+  }
+
+  .rail-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 1.75rem;
+    height: 1.25rem;
+  }
+
+  .rail-link::before {
+    content: "";
+    width: 0.75rem;
+    height: 2px;
+    background: currentColor;
+    opacity: 0.55;
+    transition:
+      width 250ms var(--ease-settle),
+      opacity 250ms;
+  }
+
+  .rail-link:hover::before,
+  .rail-link[aria-current]::before {
+    width: 1.75rem;
+    opacity: 1;
+  }
+
+  .rail-name {
+    position: absolute;
+    right: 100%;
+    margin-right: 0.6rem;
+    padding: 0.2rem 0.55rem;
+    background: rgb(13 10 9 / 0.88);
+    color: var(--color-bone);
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms;
+  }
+
+  .rail-link:hover .rail-name,
+  .rail-link:focus-visible .rail-name {
+    opacity: 1;
+  }
+
+  @media (height < 32rem) and (orientation: landscape) {
+    .chapter-copy > * {
+      margin-top: 0.5rem;
+      margin-bottom: 0;
+      padding-bottom: 0.25rem;
+    }
+
+    .chapter-copy .lede {
+      font-size: 0.875rem;
+      line-height: 1.45;
+    }
+
+    .chapter-copy .title-section,
+    .chapter-copy .title-page {
+      font-size: 1.5rem;
+    }
+  }
+
+  @media (orientation: portrait) {
+    .chapter {
+      --chapter-height: 112svh;
+      align-items: flex-end;
+      padding-block: 0 calc((var(--chapter-height) - 100svh) / 2 + 3rem);
+    }
+
+    .chapter-end {
+      --chapter-height: 100svh;
+    }
+
+    .chapter-long {
+      --chapter-height: 150svh;
+    }
+
+    .chapter-copy {
+      max-width: 38rem;
+    }
+
+    .chapter-copy .lede {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .mission-label {
+      font-size: 0.75rem;
+      padding: 0.1rem 0.4rem;
+    }
+
+    .stage-shade,
+    .stage-shade[data-full] {
+      top: -12svh;
+      background: linear-gradient(transparent, rgb(13 10 9 / 0.88) 16svh);
+      opacity: 1;
+    }
   }
 </style>
