@@ -25,17 +25,15 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "");
     </a>
 
     <nav class="hidden items-center gap-8 md:flex" aria-label="Main">
-      {
-        pages.map((page) => (
-          <a
-            href={page.url}
-            aria-current={currentPath === page.url ? "page" : undefined}
-            class="nav-link py-2 font-medium text-bone"
-          >
-            {page.title}
-          </a>
-        ))
-      }
+      {pages.map((page) => (
+        <a
+          href={page.url}
+          aria-current={currentPath === page.url ? "page" : undefined}
+          class="nav-link py-2 font-medium text-bone"
+        >
+          {page.title}
+        </a>
+      ))}
     </nav>
 
     <button
@@ -52,17 +50,15 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "");
 </header>
 
 <nav id="mobile-menu" popover aria-label="Mobile">
-  {
-    pages.map((page) => (
-      <a
-        href={page.url}
-        aria-current={currentPath === page.url ? "page" : undefined}
-        class="block border-b border-seam px-5 py-4 font-display text-xl font-bold text-bone aria-[current=page]:text-accent"
-      >
-        {page.title}
-      </a>
-    ))
-  }
+  {pages.map((page) => (
+    <a
+      href={page.url}
+      aria-current={currentPath === page.url ? "page" : undefined}
+      class="block border-b border-seam px-5 py-4 font-display text-xl font-bold text-bone aria-[current=page]:text-accent"
+    >
+      {page.title}
+    </a>
+  ))}
 </nav>
 
 <style>

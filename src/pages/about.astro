@@ -21,70 +21,74 @@ import { BRANCHES, MISSION_STATEMENT } from "@/data/subteams";
           <h1 class="title-page">The team</h1>
           <p class="lede mt-6">{MISSION_STATEMENT}</p>
           <ul class="mt-8 flex flex-wrap gap-x-8 gap-y-3">
-            {
-              BRANCHES.map((branch) => (
-                <li>
-                  <a href={`#${branch.id}`} class="link" style={`text-decoration-color: ${branch.accent}`}>
-                    {branch.name}
-                  </a>
-                </li>
-              ))
-            }
+            {BRANCHES.map((branch) => (
+              <li>
+                <a href={`#${branch.id}`} class="link" style={`text-decoration-color: ${branch.accent}`}>
+                  {branch.name}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </section>
 
       <section data-chapter="parts" class="chapter chapter-low">
-        <div data-copy class="chapter-copy"><NotPictured /></div>
+        <div data-copy class="chapter-copy">
+          <NotPictured />
+        </div>
       </section>
 
-      {
-        BRANCHES.map((branch) => (
-          <section aria-labelledby={`${branch.id}-title`}>
-            {branch.subteams.map((subteam, index) => (
-              <article
-                data-chapter={subteam.id}
-                class:list={["chapter", { "chapter-long": subteam.id === "navigation" }]}
-              >
-                {index === 0 && <span id={branch.id} tabindex="-1" class="chapter-anchor" />}
-                <span id={subteam.id} tabindex="-1" class="chapter-anchor" />
-                <div data-copy class="chapter-copy">
-                  {index === 0 ? (
-                    <h2 id={`${branch.id}-title`} class="branch-name" style={`color: ${branch.accent}`}>
-                      {branch.name}
-                    </h2>
-                  ) : (
-                    <p class="branch-name" style={`color: ${branch.accent}`}>
-                      {branch.name}
-                    </p>
-                  )}
-                  <h3 class="title-section">{subteam.name}</h3>
-                  <p class="lede mt-5">{subteam.desc}</p>
-                  {subteam.docsUrl && (
-                    <a
-                      href={subteam.docsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="link mt-6 inline-block"
-                      style={`text-decoration-color: ${branch.accent}`}
-                    >
-                      Read the {subteam.name.toLowerCase()} docs
-                    </a>
-                  )}
-                </div>
-              </article>
-            ))}
-          </section>
-        ))
-      }
+      {BRANCHES.map((branch) => (
+        <section aria-labelledby={`${branch.id}-title`}>
+          {branch.subteams.map((subteam, index) => (
+            <article
+              data-chapter={subteam.id}
+              class:list={["chapter", { "chapter-long": subteam.id === "navigation" }]}
+            >
+              {index === 0 && <span id={branch.id} tabindex="-1" class="chapter-anchor" />}
+              <span id={subteam.id} tabindex="-1" class="chapter-anchor" />
+              <div data-copy class="chapter-copy">
+                {index === 0 ? (
+                  <h2 id={`${branch.id}-title`} class="branch-name" style={`color: ${branch.accent}`}>
+                    {branch.name}
+                  </h2>
+                ) : (
+                  <p class="branch-name" style={`color: ${branch.accent}`}>
+                    {branch.name}
+                  </p>
+                )}
+                <h3 class="title-section">{subteam.name}</h3>
+                <p class="lede mt-5">{subteam.desc}</p>
+                {subteam.docsUrl && (
+                  <a
+                    href={subteam.docsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="link mt-6 inline-block"
+                    style={`text-decoration-color: ${branch.accent}`}
+                  >
+                    Read the {subteam.name.toLowerCase()} docs
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </section>
+      ))}
 
       <section data-chapter="finale" class="chapter chapter-end">
         <div data-copy class="chapter-copy">
           <h2 class="title-page">Find your subteam</h2>
-          <div class="mt-6"><NotPictured /></div>
+          <div class="mt-6">
+            <NotPictured />
+          </div>
           <div class="mt-8 flex flex-wrap gap-3">
-            <a href="/join" class="button button-primary">Join the team</a>
-            <a href="/sponsor" class="button">Sponsor us</a>
+            <a href="/join" class="button button-primary">
+              Join the team
+            </a>
+            <a href="/sponsor" class="button">
+              Sponsor us
+            </a>
           </div>
         </div>
       </section>

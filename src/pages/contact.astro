@@ -32,9 +32,12 @@ const executives = [
       <div class="contact-shade absolute inset-0"></div>
       <div class="shell relative pt-32 pb-12 md:pb-20">
         <h1 class="title-page">Contact us</h1>
-        <a href="mailto:rover@umich.edu" class="link mt-8 inline-block text-xl md:text-2xl">rover@umich.edu</a>
+        <a href="mailto:rover@umich.edu" class="link mt-8 inline-block text-xl md:text-2xl">
+          rover@umich.edu
+        </a>
         <address class="lede mt-8 text-bone not-italic">
-          Wilson Student Team Project Center<br />
+          Wilson Student Team Project Center
+          <br />
           2603 Draper, Ann Arbor, MI 48109-2101
         </address>
       </div>
@@ -44,20 +47,18 @@ const executives = [
       <div class="shell">
         <h2 class="title-section">Leadership</h2>
         <ul class="mt-10 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
-          {
-            executives.map((executive) => (
-              <li class="border-t border-seam py-6">
-                <p>{executive.title}</p>
-                <p class="mt-1 text-xl font-semibold text-bone">{executive.name}</p>
-                <a
-                  href={`mailto:${executive.email}`}
-                  class="mt-2 inline-block transition-colors duration-200 hover:text-accent"
-                >
-                  {executive.email}
-                </a>
-              </li>
-            ))
-          }
+          {executives.map((executive) => (
+            <li class="border-t border-seam py-6">
+              <p>{executive.title}</p>
+              <p class="mt-1 text-xl font-semibold text-bone">{executive.name}</p>
+              <a
+                href={`mailto:${executive.email}`}
+                class="mt-2 inline-block transition-colors duration-200 hover:text-accent"
+              >
+                {executive.email}
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
     </section>

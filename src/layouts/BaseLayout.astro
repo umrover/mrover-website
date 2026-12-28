@@ -113,9 +113,7 @@ const breadcrumbList = {
         },
       })}
     />
-
     <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbList)} />
-
     <script is:inline>
       document.documentElement.classList.add("scripted");
     </script>
@@ -142,8 +140,9 @@ const breadcrumbList = {
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-999 focus:bg-accent focus:px-4 focus:py-2 focus:text-black"
-      >Skip to main content</a
     >
+      Skip to main content
+    </a>
     <Header />
     <slot />
     {showFooter && <Footer showSponsors={showSponsors} />}

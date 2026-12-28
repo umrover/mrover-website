@@ -79,36 +79,42 @@ const expenses = ["Materials and prototypes", "Outreach and education", "Competi
       <div class="hero-shade absolute inset-0"></div>
       <div class="shell relative pt-40 pb-14 md:pb-20">
         <h1 class="title-page max-w-[12ch]">Sponsor us</h1>
-        <a href="mailto:rover@umich.edu" class="button button-primary mt-8">Email rover@umich.edu</a>
+        <a href="mailto:rover@umich.edu" class="button button-primary mt-8">
+          Email rover@umich.edu
+        </a>
       </div>
     </section>
 
     <section class="shell grid gap-12 py-24 md:grid-cols-[1fr_1.4fr] md:gap-20 md:py-36">
-      <h2 class="title-section" data-reveal>What your support pays for</h2>
+      <h2 class="title-section" data-reveal>
+        What your support pays for
+      </h2>
       <ul class="divide-y divide-seam border-y border-seam" data-reveal>
-        {expenses.map((expense) => <li class="py-6 text-xl font-semibold text-bone">{expense}</li>)}
+        {expenses.map((expense) => (
+          <li class="py-6 text-xl font-semibold text-bone">{expense}</li>
+        ))}
       </ul>
     </section>
 
     <section class="border-y border-seam bg-raised py-24 md:py-36">
       <div class="shell">
-        <h2 class="title-section" data-reveal>Sponsorship tiers</h2>
+        <h2 class="title-section" data-reveal>
+          Sponsorship tiers
+        </h2>
         <div class="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
-          {
-            sponsorshipLevels.map((tier) => (
-              <div class="border-t-4 pt-6" style={`border-color: ${tier.color}`}>
-                <h3 class="text-lg" style={`color: ${tier.color}`}>
-                  {tier.name}
-                </h3>
-                <p class="mt-2 text-3xl font-semibold text-bone tabular-nums">{tier.amount}</p>
-                <ul class="mt-6 space-y-3 leading-snug">
-                  {tier.benefits.map((benefit) => (
-                    <li>{benefit}</li>
-                  ))}
-                </ul>
-              </div>
-            ))
-          }
+          {sponsorshipLevels.map((tier) => (
+            <div class="border-t-4 pt-6" style={`border-color: ${tier.color}`}>
+              <h3 class="text-lg" style={`color: ${tier.color}`}>
+                {tier.name}
+              </h3>
+              <p class="mt-2 text-3xl font-semibold text-bone tabular-nums">{tier.amount}</p>
+              <ul class="mt-6 space-y-3 leading-snug">
+                {tier.benefits.map((benefit) => (
+                  <li>{benefit}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
         <p class="mt-14">We also accept non-monetary donations and can arrange custom sponsorships.</p>
       </div>
@@ -124,47 +130,49 @@ const expenses = ["Materials and prototypes", "Outreach and education", "Competi
           href="https://giving.umich.edu/basket/fund/933717"
           target="_blank"
           rel="noopener noreferrer"
-          class="button border-ground bg-ground hover:border-black hover:bg-black">Donate now</a
+          class="button border-ground bg-ground hover:border-black hover:bg-black"
         >
+          Donate now
+        </a>
       </div>
     </section>
 
     <section id="sponsors" class="shell py-24 md:py-36">
       <h2 class="title-section">Our sponsors</h2>
       <div class="mt-12 divide-y divide-seam border-y border-seam">
-        {
-          sponsorshipLevels.map((tier) => (
-            <div class="grid gap-8 py-12 md:grid-cols-[10rem_1fr] md:items-center">
-              <h3 class="text-lg" style={`color: ${tier.color}`}>
-                {tier.name}
-              </h3>
-              <div class="flex flex-wrap items-center gap-x-12 gap-y-8">
-                {sponsors
-                  .filter((sponsor) => sponsor.level === tier.level)
-                  .map((sponsor) => (
-                    <a
-                      href={sponsor.rurl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="transition-opacity duration-200 hover:opacity-70"
-                    >
-                      <img
-                        src={`/${sponsor.image_path}`}
-                        alt={sponsor.name}
-                        loading="lazy"
-                        class={`w-auto object-contain ${tier.logoHeight}`}
-                      />
-                    </a>
-                  ))}
-              </div>
+        {sponsorshipLevels.map((tier) => (
+          <div class="grid gap-8 py-12 md:grid-cols-[10rem_1fr] md:items-center">
+            <h3 class="text-lg" style={`color: ${tier.color}`}>
+              {tier.name}
+            </h3>
+            <div class="flex flex-wrap items-center gap-x-12 gap-y-8">
+              {sponsors
+                .filter((sponsor) => sponsor.level === tier.level)
+                .map((sponsor) => (
+                  <a
+                    href={sponsor.rurl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="transition-opacity duration-200 hover:opacity-70"
+                  >
+                    <img
+                      src={`/${sponsor.image_path}`}
+                      alt={sponsor.name}
+                      loading="lazy"
+                      class={`w-auto object-contain ${tier.logoHeight}`}
+                    />
+                  </a>
+                ))}
             </div>
-          ))
-        }
+          </div>
+        ))}
       </div>
 
       <h2 class="title-section mt-24 md:mt-32">Donors</h2>
       <ul class="mt-10 gap-x-12 text-lg leading-loose text-bone sm:columns-2 lg:columns-3">
-        {donors.map((donor) => <li class="break-inside-avoid">{donor}</li>)}
+        {donors.map((donor) => (
+          <li class="break-inside-avoid">{donor}</li>
+        ))}
       </ul>
     </section>
   </main>
